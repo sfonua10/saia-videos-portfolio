@@ -19,7 +19,7 @@
 </svelte:head>
 
 <section class="intro">
-	<div>
+	<div class="intro-text">
 		<h1>{profile.statement}</h1>
 		<ul class="watch-on" aria-label="Watch on">
 			{#each profile.channels as channel (channel.name)}
@@ -75,17 +75,28 @@
 		letter-spacing: -0.01em;
 	}
 
+	/* A poster: the video stands as tall as the screen allows, and the headline
+	   sits at its foot. */
 	.intro {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem);
-		gap: 3rem clamp(2rem, 6vw, 6rem);
-		align-items: center;
-		padding: clamp(2rem, 4vw, 3.5rem) var(--inset) 0;
+		grid-template-columns: minmax(0, 1fr) auto;
+		gap: 3rem clamp(2rem, 5vw, 5rem);
+		align-items: end;
+		padding: clamp(1.25rem, 2.5vw, 2rem) var(--inset) 0;
 	}
 
+	.intro-text {
+		container-type: inline-size;
+	}
+
+	.most-watched {
+		width: clamp(14rem, calc((100svh - var(--header) - 10rem) * 9 / 16), 26rem);
+	}
+
+	/* Sized from its own column, so the longest line always fits beside the video. */
 	h1 {
 		max-width: 16ch;
-		font-size: clamp(2.75rem, 8.2vw, 7.5rem);
+		font-size: clamp(2.75rem, 12cqi, 7.5rem);
 		line-height: 0.95;
 	}
 
@@ -108,6 +119,11 @@
 
 	.series {
 		padding: var(--section) var(--gutter) 0;
+	}
+
+	/* The first series follows the poster closely, so it shows at the foot of the first screen. */
+	#work .series:first-child {
+		padding-top: clamp(3.5rem, 6vw, 5.5rem);
 	}
 
 	.series-head {
@@ -189,6 +205,7 @@
 		}
 
 		.most-watched {
+			width: auto;
 			max-width: 20rem;
 		}
 	}
