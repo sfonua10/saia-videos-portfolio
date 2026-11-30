@@ -28,7 +28,8 @@
 		</ul>
 	</div>
 	<div class="most-watched">
-		<Tile video={featured} onplay={play} eager />
+		<!-- The preview steps aside while the full player is open. -->
+		<Tile video={featured} onplay={play} eager live={!playing} />
 	</div>
 </section>
 

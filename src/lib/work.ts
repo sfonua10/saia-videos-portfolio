@@ -309,8 +309,29 @@ export function watchUrl(video: Video): string {
 		: `https://www.youtube.com/watch?v=${video.youtube}`;
 }
 
+export const PLAYER_ORIGIN = 'https://www.youtube-nocookie.com';
+
 export function embedUrl(video: Video): string {
-	return `https://www.youtube-nocookie.com/embed/${video.youtube}?autoplay=1&rel=0&playsinline=1`;
+	return `${PLAYER_ORIGIN}/embed/${video.youtube}?autoplay=1&rel=0&playsinline=1`;
+}
+
+/** A silent, looping player with no controls, for previews. `pageOrigin` is the site's own address. */
+export function previewUrl(video: Video, pageOrigin: string): string {
+	const options = new URLSearchParams({
+		autoplay: '1',
+		mute: '1',
+		loop: '1',
+		playlist: video.youtube, // YouTube only loops when the video is also its own playlist
+		controls: '0',
+		disablekb: '1',
+		fs: '0',
+		iv_load_policy: '3',
+		playsinline: '1',
+		rel: '0',
+		enablejsapi: '1', // lets the page hear when playback starts
+		origin: pageOrigin
+	});
+	return `${PLAYER_ORIGIN}/embed/${video.youtube}?${options.toString()}`;
 }
 
 /** Every place the piece can be watched, YouTube first. */

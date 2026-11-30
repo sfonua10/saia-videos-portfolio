@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Preview from '#lib/components/Preview.svelte';
 	import { thumbnail, watchUrl, type Video } from '#lib/work.js';
 
 	interface Props {
@@ -6,9 +7,11 @@
 		onplay: (video: Video) => void;
 		/** Load the thumbnail right away (for tiles near the top of the page). */
 		eager?: boolean;
+		/** Play a silent, looping preview over the thumbnail. */
+		live?: boolean;
 	}
 
-	let { video, onplay, eager = false }: Props = $props();
+	let { video, onplay, eager = false, live = false }: Props = $props();
 
 	function play(event: MouseEvent) {
 		// Let people open the YouTube link in a new tab the usual way.
@@ -34,6 +37,9 @@
 			loading={eager ? 'eager' : 'lazy'}
 			decoding="async"
 		/>
+		{#if live}
+			<Preview {video} />
+		{/if}
 	</span>
 	<span class="caption">
 		<span class="sr-only">Play </span>

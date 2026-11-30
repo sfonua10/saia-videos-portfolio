@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { allVideos, embedUrl, releasedOn, thumbnail, watchLinks, watchUrl } from './work';
+import {
+	allVideos,
+	embedUrl,
+	previewUrl,
+	releasedOn,
+	thumbnail,
+	watchLinks,
+	watchUrl
+} from './work';
 
 describe('video data', () => {
 	it('gives every video a unique slug and YouTube ID', () => {
@@ -36,6 +44,15 @@ describe('video links', () => {
 
 	it('embeds through the no-cookie player', () => {
 		expect(embedUrl(wide)).toContain('https://www.youtube-nocookie.com/embed/iCE1oU5RThc');
+	});
+
+	it('builds a muted, looping preview that reports back to this site', () => {
+		const url = new URL(previewUrl(tall, 'https://example.com'));
+		expect(url.origin + url.pathname).toBe('https://www.youtube-nocookie.com/embed/fx7gCdjo7uw');
+		expect(url.searchParams.get('mute')).toBe('1');
+		expect(url.searchParams.get('loop')).toBe('1');
+		expect(url.searchParams.get('playlist')).toBe('fx7gCdjo7uw');
+		expect(url.searchParams.get('origin')).toBe('https://example.com');
 	});
 
 	it('lists YouTube first, then only the platforms the video is on', () => {
