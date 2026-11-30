@@ -1,0 +1,98 @@
+:root {
+	/* Color: a black room, white type, and the two sides of the state. */
+	--black: #000;
+	--white: #fff;
+	--chalk: #b4b4b4;
+	--line: #2a2a2a;
+	--blue: #2a7bff;
+	--red: #ee1c33;
+
+	/* Type */
+	--display: 'Gloock', 'Times New Roman', serif;
+	--text: 'Sofia Sans Variable', system-ui, sans-serif;
+	--data: 'Sofia Sans Condensed Variable', 'Arial Narrow', sans-serif;
+
+	/* Space */
+	--header: 3.5rem;
+	--gutter: clamp(0.75rem, 1.2vw, 1.25rem);
+	--inset: clamp(1rem, 3vw, 2.5rem);
+	--gap: clamp(0.75rem, 1.2vw, 1.25rem);
+	--section: clamp(4.5rem, 10vw, 9rem);
+
+	color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	background: var(--black);
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+	scroll-padding-top: calc(var(--header) + 1rem);
+}
+
+html:has(dialog[open]) {
+	overflow: hidden;
+}
+
+body {
+	margin: 0;
+	background: var(--black);
+	color: var(--white);
+	font-family: var(--text);
+	font-size: 1.0625rem;
+	line-height: 1.55;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+	margin: 0;
+}
+
+ul {
+	padding: 0;
+	list-style: none;
+}
+
+img {
+	display: block;
+	max-width: 100%;
+}
+
+a {
+	color: inherit;
+}
+
+:focus-visible {
+	outline: 2px solid var(--white);
+	outline-offset: 3px;
+}
+
+::selection {
+	background: var(--blue);
+	color: var(--white);
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+}
